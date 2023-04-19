@@ -2,15 +2,15 @@ Atualizado 29/03/2023
 
 ### Fase 1 - Começo do Projeto
 
-![Fase_1-29 03](https://user-images.githubusercontent.com/79063539/228699801-00dd3df6-7ce5-4d68-9065-d4d79787c41a.png)
+![Captura de tela 2023-04-19 132053](https://user-images.githubusercontent.com/79063539/233138630-0432cf56-3b86-4357-815b-0db649fdfa6d.png)
 
 ### Fase 2 - FrontEnd
 
-![Fase_2-29 03](https://user-images.githubusercontent.com/79063539/228699880-3e9f107a-e1c6-4631-889f-9f38bf3302e4.png)
+![Captura de tela 2023-04-19 132129](https://user-images.githubusercontent.com/79063539/233138767-f3c1fb11-e447-455e-a146-1484b6d9af96.png)
 
 ### Fase 3 - BackEnd
 
-![Fase_3-29 03](https://user-images.githubusercontent.com/79063539/228699890-7ab9d3d6-b200-45fe-8363-4c742a41efef.png)
+![Captura de tela 2023-04-19 132229](https://user-images.githubusercontent.com/79063539/233139020-ac7e6f2d-a663-426a-9724-f06d5a0bba08.png)
 
 ### Fase 4 - Testes e Finalização
 
