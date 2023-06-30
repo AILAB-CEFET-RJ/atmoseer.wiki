@@ -1,4 +1,5 @@
 Atualizado 29/03/2023
+# Organização do Projeto
 ##  Atmoseer Gráfico de Gannt
 ### Fase 1 - Começo do Projeto
 
@@ -26,3 +27,10 @@ Abaixo o diagrama correspondente as tabelas presentes no banco
 
 ![image](https://github.com/MLRG-CEFET-RJ/atmoseer/assets/79063539/fd958407-5348-4675-9aca-c9324bc0d1ef)
 
+# Manual Desenvolvedor
+
+[MANUAL DO DESENVOLVEDOR.pdf](https://github.com/MLRG-CEFET-RJ/atmoseer/files/11923591/MANUAL.DO.DESENVOLVEDOR.pdf)
+
+# Manual Usuário
+
+[MANUAL DO USUÁRIO.pdf](https://github.com/MLRG-CEFET-RJ/atmoseer/files/11923592/MANUAL.DO.USUARIO.pdf)
