@@ -31,7 +31,7 @@ A graphical perspective of the [retrieve_as.py](https://github.com/MLRG-CEFET-RJ
 
 ```mermaid
 graph TD;
-    retrieve_as.py-->./data/as/SBGL_2023_2023.csv;
+    retrieve_as.py-->./data/as/SBGL_2023_2023.parquet.gzip;
     start_year=2007-->retrieve_as.py;
     end_year=2023-->retrieve_as.py;
     station_id=SBGL-->retrieve_as.py
