@@ -1,5 +1,5 @@
 <h1 align="center">AtmoSeer</h1>
-<h4 align="center">AtmoSeer - A rainfall forecast model</h4>
+<h4 align="center">AtmoSeer - A rainfall forecast framework</h4>
 <p align="center"><a href="#about">About</a> • <a href="#reports">Reports</a></p>
 <h2>About</h2>
 <p>This repository contains AtmoSeer, a project that aims to make rainfall forecasts using Convolutional Neural Networks, with different data sources.</p>
