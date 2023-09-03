@@ -36,3 +36,9 @@ graph TD;
     end_year=2023-->retrieve_as.py;
     station_id=SBGL-->retrieve_as.py
 ```
+
+After the sounding data is retrieved, some pre-processing is needed. In particular, we have to run the script, that computes several instability indices. The AtmoSeer command to generate these indices is the following:
+
+```
+python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet.gzip --output_file ./data/as/SBGL_indices_1997_2023.parquet.gzip
+```
