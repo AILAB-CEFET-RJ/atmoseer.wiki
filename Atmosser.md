@@ -1,4 +1,3 @@
-<h1 align="center">AtmoSeer</h1>
 <h4 align="center">AtmoSeer - A rainfall forecast framework</h4>
 <p align="center"><a href="#about">About</a> • <a href="#reports">Reports</a></p>
 <h2>About</h2>
