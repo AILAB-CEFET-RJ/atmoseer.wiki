@@ -1,8 +1,10 @@
-The first step in every AtmoSeer pipline is to get access to the historical data of a weather station.
+The first step in every AtmoSeer pipline is to get access to the historical data of a weather station. Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The commando to that is provided below:
 
 ```
 python src/retrieve_ws_inmet.py -s A652 -b 2007 -e 2023 --api_token TOKEN
 ```
+
+The following diagram depicts the information flow through the script that retrieves data from INMET weather station. Notice that the retrieved observations are stored in a [Parquet](https://www.databricks.com/glossary/what-is-parquet) file.
 
 ```mermaid
 graph TD;
