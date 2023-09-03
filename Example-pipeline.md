@@ -1,6 +1,6 @@
 # Retrieving data from the weather station of interest
 
-The first step in every AtmoSeer pipline is to get access to the historical data of a weather station. Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The commando to that is provided below:
+The first step in every AtmoSeer pipline is to get access to the historical data of a weather station of interest (WSoI). Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The commando to that is provided below:
 
 ```
 python src/retrieve_ws_inmet.py -s A652 -b 2007 -e 2023 --api_token TOKEN
@@ -18,6 +18,12 @@ graph TD;
 ```
 
 After getting data for a specified weather station, we can go ahead and executes other steps to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model. 
+
+# Preprocessing data from the WSoI
+
+```
+python src/preprocess_ws.py -s A652
+```
 
 # Retrieving data from the SBGL sounding station
 
