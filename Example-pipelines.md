@@ -1,6 +1,6 @@
 ```mermaid
 graph TD;
-    A-->B;
+    retrieve_ws_inmet-->B;
     A-->C;
     B-->D;
     C-->D;
