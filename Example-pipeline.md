@@ -19,7 +19,7 @@ graph TD;
 
 # Preprocessing data from the WSoI
 
-After getting data for a WSoI, we can go ahead preprocess this data. The script [preprocess_ws](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/preprocess_ws.py) is used for such a task. This script applies several transformations to the retrieved data, some of them as lista below:
+After getting data for a WSoI, we can go ahead preprocess this data. The script [preprocess_ws](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/preprocess_ws.py) is used for such a task. This script applies several transformations to the retrieved data, some of them as list below:
 - Standardize column names.
 - Add a datetime index to the corresponding Pandas.Dataframe
 - Drop observations in which the target variable is not defined.
@@ -36,7 +36,7 @@ python src/preprocess_ws.py -s A652
 
 # Retrieving data from the SBGL sounding station
 
-After getting data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model.
+After retrieveing and preprocessing data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources have the potential to provide useful features to train the forecasting model.
 
 As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
 
@@ -58,4 +58,15 @@ After the sounding data is retrieved, some pre-processing is needed. In particul
 
 ```
 python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet.gzip --output_file ./data/as/SBGL_indices_1997_2023.parquet.gzip
+```
+
+# Building datasets
+
+After we have preprocessed data from the WSoI and (optionally) other data sources, the next step is to build the train, validation and test datasets to be used to fit the forecasting model.
+
+The script [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) joins a set of data sources to build those datasets. The resulting datasets are used to fit the parameters of precipitation models down the AtmoSeer pipeline. Each datasource contributes with a group of features to build the datasets that are going to be used for training and validating the prediction models. Notice that, when joining the user-specified data sources, there is always a station of interest, that is, a weather station that will provide the values of the target variable (in our case, precipitation). It can even be the case that the only user-specified data source is this weather station. 
+
+As an example, the command below
+```
+python src/build_datasets.py -s A652 -d R
 ```
