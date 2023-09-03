@@ -1,6 +1,6 @@
 # Retrieving data from the weather station of interest
 
-The first step in every AtmoSeer pipline is to get access to the historical data of a weather station of interest (WSoI). Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The commando to that is provided below:
+The first step in every AtmoSeer pipline is to get access to the historical data of a weather station of interest (WSoI). By definition, a WSoI is a weather station for which we want to build a forecasting model. Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The command to retrieve historical data from such WSoI is provided below:
 
 ```
 python src/retrieve_ws_inmet.py -s A652 -b 2007 -e 2023 --api_token TOKEN
