@@ -17,15 +17,25 @@ graph TD;
     ws_id=A652-->retrieve_ws_inmet.py
 ```
 
-After getting data for a specified weather station, we can go ahead and executes other steps to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model. 
-
 # Preprocessing data from the WSoI
+
+After getting data for a WSoI, we can go ahead preprocess this data. The script [preprocess_ws](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/preprocess_ws.py) is used for such a task. This script applies several transformations to the retrieved data, some of them as lista below:
+- Add a datetime index to the corresponding Pandas.Dataframe
+- Drop observations in which the target variable is not defined.
+- Create wind-related features (U and V components of wind observations).
+- Create hour-related features (sin and cos components) 
+- Normalize the weather station data.
+- Appliy [sklearn.impute.KNNImputer](https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html) to fill missing values on some features.
+
+An example to invoke such script is shown below.
 
 ```
 python src/preprocess_ws.py -s A652
 ```
 
 # Retrieving data from the SBGL sounding station
+
+After getting data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model.
 
 As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
 
