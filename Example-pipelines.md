@@ -12,3 +12,9 @@ graph TD;
     api_token=TOKEN-->retrieve_ws_inmet.py;
     ws_id=A652-->retrieve_ws_inmet.py
 ```
+
+After getting data for a specified weather station, we can go ahead and executes other steps to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source that provides data to train the forecasting model is the weather station of intereste. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The command to do that is the following:
+
+```
+python src/retrieve_as.py --station_id SBGL --start_year 2023 --end_year 2023
+```
