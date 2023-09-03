@@ -1,3 +1,5 @@
+# Retrieving data from the weather station of interest
+
 The first step in every AtmoSeer pipline is to get access to the historical data of a weather station. Say we want to retrieve data from the weather station A652 (which is one of the stations comprising the INMET system) from 2007 to 2023. The commando to that is provided below:
 
 ```
@@ -15,7 +17,11 @@ graph TD;
     ws_id=A652-->retrieve_ws_inmet.py
 ```
 
-After getting data for a specified weather station, we can go ahead and executes other steps to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model. As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The command to do that is the following:
+After getting data for a specified weather station, we can go ahead and executes other steps to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources provide useful features to train the forecasting model. 
+
+# Retrieving data from the SBGL sounding station
+
+As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
 
 ```
 python src/retrieve_as.py --station_id SBGL --start_year 2023 --end_year 2023
