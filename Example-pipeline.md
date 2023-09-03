@@ -20,6 +20,7 @@ graph TD;
 # Preprocessing data from the WSoI
 
 After getting data for a WSoI, we can go ahead preprocess this data. The script [preprocess_ws](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/preprocess_ws.py) is used for such a task. This script applies several transformations to the retrieved data, some of them as lista below:
+- Standardize column names.
 - Add a datetime index to the corresponding Pandas.Dataframe
 - Drop observations in which the target variable is not defined.
 - Create wind-related features (U and V components of wind observations).
