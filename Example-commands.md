@@ -3,15 +3,21 @@
 python src/augment_datasets.py -s A652 -p A652_R -i A621
 
 python src/augment_datasets.py -s A652 -p A652_N -i A621
+
 python src/augment_datasets.py -s A652 -p A652_N -i A602
+
 python src/augment_datasets.py -s A652 -p A652_N -i A621 A602
+
 python src/augment_datasets.py -s A652 -p A652_N -i A621 A636 A627
+
 python src/augment_datasets.py -s A652 -p A652_R -i A621 A636 A627
 
 python src/augment_datasets.py -s sao_cristovao -p sao_cristovao -i tijuca
+
 python src/augment_datasets.py -s sao_cristovao -p sao_cristovao -i tijuca tijuca_muda saude grajau
 
 python src/augment_datasets.py -s guaratiba -p guaratiba -i tijuca
+
 python src/augment_datasets.py -s guaratiba -p guaratiba -i tijuca tijuca_muda saude grajau
 
 # build_datasets
