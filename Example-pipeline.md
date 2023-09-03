@@ -72,4 +72,4 @@ As an example, the command below joins (preprocessed) data from thw WSoI and the
 python src/build_datasets.py -s A652 -d R
 ```
 
-As a result of its execution the build_datasets script prduces three numpy arrays corresponding to the train, validation and test datasets. These numpy arrays are sotred in a single pickle file.
+As a result of its execution, the [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) script produces three numpy arrays corresponding to the train, validation and test datasets. These numpy arrays are stored in a single pickle file.
