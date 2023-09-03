@@ -81,18 +81,15 @@ python src/preprocess_gs.py -s alto_da_boa_vista
 python src/preprocess_gs.py -s tijuca
 python src/preprocess_gs.py -s all
 
-==========================================
-=== retrieve_ws_inmet
-==========================================
+# retrieve_ws_inmet
 
 python src/retrieve_ws_inmet.py -s A652 -b 2007 -e 2023 --api_token <token>
 python src/retrieve_ws_inmet.py -s A621 -b 2007 -e 2023 --api_token <token>
 python src/retrieve_ws_inmet.py -s A627 -b 2018 -e 2023 --api_token <token>
 python src/retrieve_ws_inmet.py -s A636 -b 2017 -e 2023 --api_token <token>
 
-==========================================
-=== retrieve_as
-==========================================
+# retrieve_as
+
 python src/retrieve_as.py --station_id SBGL --start_year 2023 --end_year 2023 
 
 # retrieve_ERA5
