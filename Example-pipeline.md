@@ -66,7 +66,10 @@ After we have preprocessed data from the WSoI and (optionally) other data source
 
 The script [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) joins a set of data sources to build those datasets. The resulting datasets are used to fit the parameters of precipitation models down the AtmoSeer pipeline. Each datasource contributes with a group of features to build the datasets that are going to be used for training and validating the prediction models. Notice that, when joining the user-specified data sources, there is always a station of interest, that is, a weather station that will provide the values of the target variable (in our case, precipitation). It can even be the case that the only user-specified data source is this weather station. 
 
-As an example, the command below
+As an example, the command below joins (preprocessed) data from thw WSoI and the atmospheric sounding station.
+
 ```
 python src/build_datasets.py -s A652 -d R
 ```
+
+As a result of its execution the build_datasets script prduces three numpy arrays corresponding to the train, validation and test datasets. These numpy arrays are sotred in a single pickle file.
