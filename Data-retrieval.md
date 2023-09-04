@@ -5,7 +5,7 @@ In the context of a machine learning pipeline, data retrieval is the step of col
 At the moment, AtmoSeer is able to collect data from the following data sources (besides meteorological and gauge stations):
 
 - SBGL sounding station
-- ERA5 simulations
+- ERA5 reanalysis data
 
 The following sections describe how data from these sources can be retrieved (ingested) do be further used downstream in a AtmoSeer pipeline.
 
