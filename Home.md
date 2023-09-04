@@ -1,1 +1,3 @@
 Welcome to the atmoseer wiki!
+
+By definition, precipitation nowcasting is the prediction of short-term rainfall patterns, and it is a vital component of weather forecasting systems. Accurate nowcasting helps in various applications, such as flood management, agriculture, transportation, and emergency preparedness. AtmoSeer is a Python framework that can be used to build **precipitation nowcasting** models, possibly merging (joining) multiple meteorological data sources. 
