@@ -1,6 +1,8 @@
-After retrieveing and preprocessing data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources have the potential to provide useful features to train the forecasting model.
+# Introduction
 
-At the moment, AtmoSeer is able to use the following data sources:
+In the context of a machine learning pipeline, data retrieval is the step of collecting data to fit machine learning models. In the context of AtmoSeer, after retrieveing data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources have the potential to provide useful features to train the forecasting model.
+
+At the moment, AtmoSeer is able to collect data from the following data sources (besides meteorological and gauge stations):
 
 - SBGL sounding station
 - ERA5 simulations
