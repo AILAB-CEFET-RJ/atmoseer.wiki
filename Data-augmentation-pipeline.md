@@ -11,13 +11,13 @@ As an example, the command below builds a augmented dataset for the station iden
 python src/augment_datasets.py -s A652 -p A652 -i A621 A636 A627
 ```
 
-When building a nowcasting model with a AtmoSeer, be aware that the data augmentation step should be executed after the preprocesing of the WSoI and its neighboring weather stations. 
+When building a nowcasting model with a AtmoSeer, be aware that the data augmentation step should be executed after the preprocesing of the WSoI and its neighboring weather stations, and before the training step. 
 
 ```mermaid
 graph TD;
-    "augment_datasets.py -s A652 -p A652 -i A621 A636 A627"-->./data/ws/inmet/A652.parquet;
-    A621_preprocessed.parquet.gzip-->retrieve_ws_inmet.py;
-    end_year=2023-->retrieve_ws_inmet.py;
-    api_token=TOKEN-->retrieve_ws_inmet.py;
-    ws_id=A652-->retrieve_ws_inmet.py
+    augment_datasets.py-->./data/ws/inmet/A652_A621_A636_A627.parquet;
+    A621_preprocessed.parquet.gzip-->augment_datasets.py;
+    A636_preprocessed.parquet.gzip-->augment_datasets.py;
+    A627_preprocessed.parquet.gzip-->augment_datasets.py;
+    A627_preprocessed.parquet.gzip-->augment_datasets.py;
 ```
