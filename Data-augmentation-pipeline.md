@@ -30,10 +30,10 @@ graph TD;
     build_datasets.py-->./data/datasets/A627.pickle;
     build_datasets.py-->./data/datasets/A652.pickle;
 
-    ./data/datasets/A621.pickle-->aument_datasets.py;
-    ./data/datasets/A636.pickle-->aument_datasets.py;
-    ./data/datasets/A627.pickle-->aument_datasets.py;
-    ./data/datasets/A652.pickle-->aument_datasets.py;
+    ./data/datasets/A621.pickle-->augment_datasets.py;
+    ./data/datasets/A636.pickle-->augment_datasets.py;
+    ./data/datasets/A627.pickle-->augment_datasets.py;
+    ./data/datasets/A652.pickle-->augment_datasets.py;
 
     augment_datasets.py-->./data/datasets/A652_A621_A636_A627.pickle;
 
