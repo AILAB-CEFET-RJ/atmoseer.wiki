@@ -35,10 +35,12 @@ python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet
 
 In Meteorology, **reanalysis** is the combination of observations with model information to reconstruct past weather and climate. ERA5 atmospheric reanalysis provides hourly estimates of a large number of atmospheric, land, and oceanic climate data that spans from 1940 to today, covering the Earth on a 30 km grid and resolves the atmosphere using 137 levels from the surface up to a height of 80 km. 
 
-AtmoSeer allow to retrieve ERA5 data programatically through the CDS API (https://cds.climate.copernicus.eu/api-how-to). For example, the command below retrieves reanalysis hourly data from 2021 to 2023. 
+AtmoSeer provides the script [retrieve_ERA5.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/retrieve_ERA5.py) that can be used to retrieve ERA5 data programatically through the CDS API (https://cds.climate.copernicus.eu/api-how-to). At the moment, this script retrieves ERA5 for only three pressure levels: 200hPa, 700hPa, and 1000hPa. For each pressure level, values for the following variables are retrieved: "geopotential", "relative_humidity", "temperature", "u_component_of_wind", "v_component_of_wind".
+
+For example, the command below retrieves reanalysis hourly data from 2021 to 2023. 
 
 ```
 python src/retrieve_ERA5.py -b 2021 -e 2023
 ```
 
-At the moment, AtmoSeer retrieves ERA5 for only three pressure levels: 200hPa, 700hPa, and 1000hPa. For each pressure level, values for the following variables are retrieved: "geopotential", "relative_humidity", "temperature", "u_component_of_wind", "v_component_of_wind".
+The [retrieve_ERA5.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/retrieve_ERA5.py) script generates a single NetCDF file containing the retrieved data.
