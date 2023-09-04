@@ -1,6 +1,13 @@
-# Retrieving data from the SBGL sounding station
-
 After retrieveing and preprocessing data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources have the potential to provide useful features to train the forecasting model.
+
+At the moment, AtmoSeer is able to use the following data sources:
+
+- SBGL sounding station
+- ERA5 simulations
+
+The following sections describe how data from these sources can be retrieved (ingested) do be further used downstream in a AtmoSeer pipeline.
+
+# Retrieving data from the SBGL sounding station
 
 As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
 
@@ -25,3 +32,13 @@ python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet
 ```
 
 # Retrieving data from ERA5 simulations
+
+In Meteorology, **reanalysis** is the combination of observations with model information to reconstruct past weather and climate. ERA5 atmospheric reanalysis provides hourly estimates of a large number of atmospheric, land, and oceanic climate data that spans from 1940 to today, covering the Earth on a 30 km grid and resolves the atmosphere using 137 levels from the surface up to a height of 80 km. 
+
+AtmoSeer allow to retrieve ERA5 data programatically through the CDS API (https://cds.climate.copernicus.eu/api-how-to). For example, the command below retrieves reanalysis hourly data from 2021 to 2023. 
+
+```
+python src/retrieve_ERA5.py -b 2021 -e 2023
+```
+
+At the moment, AtmoSeer retrieves ERA5 for only three pressure levels: 200hPa, 700hPa, and 1000hPa. For each pressure level, values for the following variables are retrieved: "geopotential", "relative_humidity", "temperature", "u_component_of_wind", "v_component_of_wind".
