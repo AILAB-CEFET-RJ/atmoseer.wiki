@@ -34,32 +34,6 @@ An example to invoke such script is shown below.
 python src/preprocess_ws.py -s A652
 ```
 
-# Retrieving data from the SBGL sounding station
-
-After retrieveing and preprocessing data for a WSoI, we can go ahead and execute other steps of the pipeline to produce a forecasting model trained only on the variables observed by that weather station. In such case, the only data source used to train the forecasting model would be the weather station of interest. However, AtmoSeer also allows to merge one or more data sources before training the forecasting model. This is useful in situations where we know other data sources have the potential to provide useful features to train the forecasting model.
-
-As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
-
-```
-python src/retrieve_as.py --station_id SBGL --start_year 2023 --end_year 2023
-```
-
-A graphical perspective of the [retrieve_as.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/retrieve_as.py) script is shown below.
-
-```mermaid
-graph TD;
-    retrieve_as.py-->./data/as/SBGL_2023_2023.parquet.gzip;
-    start_year=2007-->retrieve_as.py;
-    end_year=2023-->retrieve_as.py;
-    station_id=SBGL-->retrieve_as.py
-```
-
-After the sounding data is retrieved, some pre-processing is needed. In particular, we have to run the script, that computes several [instability indices](https://profhorn.aos.wisc.edu/wxwise/AckermanKnox/chap11/TW_Index.html) from the retrieved observations. The AtmoSeer command to generate these indices is the following:
-
-```
-python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet.gzip --output_file ./data/as/SBGL_indices_1997_2023.parquet.gzip
-```
-
 # Building datasets
 
 After we have preprocessed data from the WSoI and (optionally) other data sources, the next step is to build the train, validation and test datasets to be used to fit the forecasting model.
@@ -68,10 +42,10 @@ The script [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/ma
 - Apply a filtering step, with the purpose of disregarding all observations made between what we consider to be the drought period of a year (months of June, July, and August).
 - Apply sliding window method to build examples (instances) of train/val/test datasets
 
-As an example, the command below joins (preprocessed) data from thw WSoI and the atmospheric sounding station.
+As an example, the command below joins (preprocessed) data from thw WSoI.
 
 ```
-python src/build_datasets.py -s A652 -d R
+python src/build_datasets.py -s A652
 ```
 
 As a result of its execution, the [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) script produces three numpy arrays corresponding to the train, validation and test datasets. These numpy arrays are stored in a single pickle file.
@@ -79,5 +53,5 @@ As a result of its execution, the [build_datasets.py](https://github.com/MLRG-CE
 # Building forecasting models
 
 ```
-python src/train_model.py -p A652_N -t ORDINAL_CLASSIFICATION
+python src/train_model.py -p A652 -t ORDINAL_CLASSIFICATION
 ```
