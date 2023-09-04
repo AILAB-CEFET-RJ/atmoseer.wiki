@@ -6,6 +6,18 @@ In AtmoSeer, data augmentation is an attempt to mitigate to problem of unbalanci
 
 As an example, the command below builds a augmented dataset for the station identified by A652. This augmented dataset is the union of that WSoI with three of its neighboring stations (identfied by the codes A621, A636, and A627).
 
+
 ```
 python src/augment_datasets.py -s A652 -p A652 -i A621 A636 A627
+```
+
+When building a nowcasting model with a AtmoSeer, be aware that the data augmentation step should be executed after the preprocesing of the WSoI and its neighboring weather stations. 
+
+```mermaid
+graph TD;
+    "augment_datasets.py -s A652 -p A652 -i A621 A636 A627"-->./data/ws/inmet/A652.parquet;
+    A621_preprocessed.parquet.gzip-->retrieve_ws_inmet.py;
+    end_year=2023-->retrieve_ws_inmet.py;
+    api_token=TOKEN-->retrieve_ws_inmet.py;
+    ws_id=A652-->retrieve_ws_inmet.py
 ```
