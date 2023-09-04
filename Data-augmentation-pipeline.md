@@ -35,7 +35,7 @@ graph TD;
     ./data/datasets/A627.pickle-->aument_datasets.py;
     ./data/datasets/A652.pickle-->aument_datasets.py;
 
-    augment_datasets.py-->./data/datasets/A652_A621_A636_A627.pickle
+    augment_datasets.py-->./data/datasets/A652_A621_A636_A627.pickle;
 
     ./data/datasets/A652_A621_A636_A627.pickle-->train_model.py
 ```
