@@ -7,7 +7,7 @@ At the moment, AtmoSeer is able to use the following data sources:
 
 The following sections describe how data from these sources can be retrieved (ingested) do be further used downstream in a AtmoSeer pipeline.
 
-# Retrieving data from the SBGL sounding station
+# SBGL sounding station
 
 As an example, we are going to retrieve observations from another data source, the SGBL sounding station. The SBGL airport has an upper-air (or sounding) station for producing regularly atmospheric soundings twice a day, the atmospheric profile of pressure, air and dewpoint temperature, relative humidity, and wind (direction and speed), from the surface up to more than 25 km. The command to retrieve observations from such station is the following:
 
@@ -31,9 +31,9 @@ After the sounding data is retrieved, some pre-processing is needed. In particul
 python src/gen_sounding_indices.py --input_file ./data/as/SBGL_1997_2023.parquet.gzip --output_file ./data/as/SBGL_indices_1997_2023.parquet.gzip
 ```
 
-# Retrieving data from ERA5 simulations
+# ERA5 reanalysis data
 
-In Meteorology, **reanalysis** is the combination of observations with model information to reconstruct past weather and climate. ERA5 atmospheric reanalysis provides hourly estimates of a large number of atmospheric, land, and oceanic climate data that spans from 1940 to today, covering the Earth on a 30 km grid and resolves the atmosphere using 137 levels from the surface up to a height of 80 km. 
+In Meteorology, **reanalysis** is the combination of observations with model information to reconstruct past weather and climate. ERA5 atmospheric reanalysis provides hourly estimates of a large number of atmospheric, land, and oceanic climate data that spans from 1940 to today, covering the Earth on a 30 km grid and resolves the atmosphere using 137 levels from the surface up to a height of 80 km. In AtmoSeer, reanalysis data can be used as a data source to generate features to be used to train forecasting models.
 
 AtmoSeer provides the script [retrieve_ERA5.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/retrieve_ERA5.py) that can be used to retrieve ERA5 data programatically through the CDS API (https://cds.climate.copernicus.eu/api-how-to). At the moment, this script retrieves ERA5 for only three pressure levels: 200hPa, 700hPa, and 1000hPa. For each pressure level, values for the following variables are retrieved: "geopotential", "relative_humidity", "temperature", "u_component_of_wind", "v_component_of_wind".
 
