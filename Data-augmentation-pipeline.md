@@ -15,7 +15,6 @@ When building a nowcasting model with a AtmoSeer, be aware that the data augment
 
 ```mermaid
 graph TD;
-    augment_datasets.py-->./data/ws/inmet/A652_A621_A636_A627.parquet;
     A621_preprocessed.parquet.gzip-->build_datasets.py;
     A636_preprocessed.parquet.gzip-->build_datasets.py;
     A627_preprocessed.parquet.gzip-->build_datasets.py;
