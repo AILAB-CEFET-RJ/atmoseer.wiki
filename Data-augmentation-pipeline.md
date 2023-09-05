@@ -36,19 +36,19 @@ When building a nowcasting model with a AtmoSeer, be aware that the data augment
 
 ```mermaid
 graph TD;
-    subgraph
+    subgraph 1
         A621.parquet.gzip-->preprocess_ws.py-->A621_preprocessed.parquet.gzip
     end
 
-    subgraph
+    subgraph 2
         A636.parquet.gzip-->preprocess_ws.py-->A636_preprocessed.parquet.gzip
     end
 
-    subgraph
+    subgraph 3
         A627.parquet.gzip-->preprocess_ws.py-->A627_preprocessed.parquet.gzip
     end
 
-    subgraph
+    subgraph 4
         A652.parquet.gzip-->preprocess_ws.py-->A652_preprocessed.parquet.gzip
     end
     
