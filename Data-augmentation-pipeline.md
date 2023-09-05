@@ -4,10 +4,10 @@ In fact, one of the challenges in developing reliable precipitation nowcasting m
 
 ```mermaid
 pie title Rainfall statistics collected from a system of 33 rain gauge stations
-    "No rain/Light rain" (< 5mm/h) : 97.31
+    "No rain/Light rain (< 5mm/h)" : 97.31
     "Moderate rain" : 2.19
     "Heavy rain" : 0.33
-    "Extreme rain" (> 50 mm/h) : 0.17
+    "Extreme rain (> 50 mm/h)" : 0.17
 ```
 
 Imbalanced data make it difficult for the model to learn the complex patterns associated with precipitation accurately. Consequently, this data imbalance issue poses a significant obstacle to the development of robust and reliable nowcasting models.
