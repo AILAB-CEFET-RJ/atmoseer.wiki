@@ -39,12 +39,15 @@ graph TD;
     subgraph
         A621.parquet.gzip-->preprocess_ws.py-->A621_preprocessed.parquet.gzip
     end
+
     subgraph
         A636.parquet.gzip-->preprocess_ws.py-->A636_preprocessed.parquet.gzip
     end
+
     subgraph
         A627.parquet.gzip-->preprocess_ws.py-->A627_preprocessed.parquet.gzip
     end
+
     subgraph
         A652.parquet.gzip-->preprocess_ws.py-->A652_preprocessed.parquet.gzip
     end
