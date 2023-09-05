@@ -12,13 +12,16 @@ pie title Rainfall statistics collected from a system of 33 rain gauge stations
     "Extreme rain (more than 50 mm/h)" : 0.17
 ```
 
+If we remove the "No rain/Light rain" observations, the resulting pie chart is the following:
+
 ```mermaid
 pie title Rainfall statistics collected from a system of 33 rain gauge stations
     "Moderate rain (between 5mm/h and 25mm/h)" : 2.19
     "Heavy rain (between 25mm/h and 50mm/h)" : 0.33
     "Extreme rain (more than 50 mm/h)" : 0.17
 ```
-Imbalanced data make it difficult for the model to learn the complex patterns associated with precipitation accurately. Consequently, this data imbalance issue poses a significant obstacle to the development of robust and reliable nowcasting models.
+
+Data imbalance makes it difficult for the model to learn the complex patterns associated with precipitation accurately. Consequently, this data imbalance issue poses a significant obstacle to the development of robust and reliable nowcasting models.
 
 In AtmoSeer, data augmentation is an attempt to mitigate to problem of unbalancing between precipitation and non-precipitation events. Concretely, given a set of weather stations near to the WSoI, the script [augment_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/augment_datasets.py) can be used to merge observations from these neighboring weather stations with observations made by the WSoI. Hence, the model trained for the WSoI's location will be fit using data from such WSoI and from its neighboring stations.
 
