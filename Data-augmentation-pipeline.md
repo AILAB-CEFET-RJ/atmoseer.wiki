@@ -5,17 +5,17 @@ In fact, one of the challenges in developing reliable precipitation nowcasting m
 The pie chart below gives illustrates the problem of umbalanced observations. This chart presents the percentages of different levels of precipitation measures by a system of 33 rainfall gauge stations over a period of approximately two decades in the Rio de Janeiro municipality.
 
 ```mermaid
-pie title Rainfall statistics collected from a system of 33 rain gauge stations
+pie title Rainfall statistics
     "No rain/Light rain (less than 5mm/h)" : 97.31
     "Moderate rain (between 5mm/h and 25mm/h)" : 2.19
     "Heavy rain (between 25mm/h and 50mm/h)" : 0.33
     "Extreme rain (more than 50 mm/h)" : 0.17
 ```
 
-If we remove the "No rain/Light rain" observations, the resulting pie chart is the following:
+If we disregard the "No rain/Light rain" observations, the resulting pie chart is the following:
 
 ```mermaid
-pie title Rainfall statistics collected from a system of 33 rain gauge stations
+pie title Rainfall statistics
     "Moderate rain (between 5mm/h and 25mm/h)" : 2.19
     "Heavy rain (between 25mm/h and 50mm/h)" : 0.33
     "Extreme rain (more than 50 mm/h)" : 0.17
