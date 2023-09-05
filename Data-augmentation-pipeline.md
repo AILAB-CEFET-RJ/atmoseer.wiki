@@ -4,7 +4,7 @@ In fact, one of the challenges in developing reliable precipitation nowcasting m
 
 ```mermaid
 pie title Rainfall statistics collected from a system of 33 rain gauge stations
-    "No rain/Light rain (< 5mm/h)" : 97.31
+    "No rain/Light rain ($<$ 5mm/h)" : 97.31
     "Moderate rain" : 2.19
     "Heavy rain" : 0.33
     "Extreme rain (> 50 mm/h)" : 0.17
