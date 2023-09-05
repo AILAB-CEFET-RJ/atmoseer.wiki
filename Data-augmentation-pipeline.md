@@ -2,6 +2,14 @@ Data augmentation is a technique used to artificially increase the size of a dat
 
 In fact, one of the challenges in developing reliable precipitation nowcasting models is the inherent data imbalance between precipitation and non-precipitation instances. Data imbalance occurs when the number of samples in one class significantly outweighs the number of samples in another class, leading to biased model training and reduced prediction accuracy. In the context of precipitation nowcasting, the majority of instances in the dataset used to train a nowcasting model typically represent non-precipitation events. This makes it difficult for the model to learn the complex patterns associated with precipitation accurately. Consequently, this data imbalance issue poses a significant obstacle to the development of robust and reliable nowcasting models.
 
+```mermaid
+pie title Rainfall statistics collected from a system of 33 rain gauge stations
+    "No rain/Light rain" : 97.31
+    "Moderate rain" : 2.19
+    "Heavy rain" : 0.33
+    "Extreme rain" : 0.17
+```
+
 In AtmoSeer, data augmentation is an attempt to mitigate to problem of unbalancing between precipitation and non-precipitation events. Concretely, given a set of weather stations near to the WSoI, the script [augment_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/augment_datasets.py) can be used to merge observations from these neighboring weather stations with observations made by the WSoI. Hence, the model trained for the WSoI's location will be fit using data from such WSoI and from its neighboring stations.
 
 As an example, the command below builds a augmented dataset for the station identified by A652. This augmented dataset is the union of that WSoI with three of its neighboring stations (identfied by the codes A621, A636, and A627).
