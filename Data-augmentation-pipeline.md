@@ -32,7 +32,7 @@ As an example, the command below builds a augmented dataset for the station iden
 python src/augment_datasets.py -s A652 -p A652 -i A621 A636 A627
 ```
 
-When building a nowcasting model with a AtmoSeer, be aware that the data augmentation step is optional. If you choose to execute this step, the it should be executed after preprocesing the WSoI and its neighboring weather stations, and before the model training step. This is depicted in the diagram below.
+When building a nowcasting model with AtmoSeer, be aware that the data augmentation step is optional. If you choose to execute this step, then it should be executed **after** preprocesing the WSoI and its neighboring weather stations, and **before** the model training step. This is depicted in the diagram below.
 
 ```mermaid
 graph TD;
