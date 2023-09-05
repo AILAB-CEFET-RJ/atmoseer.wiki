@@ -37,30 +37,20 @@ When building a nowcasting model with a AtmoSeer, be aware that the data augment
 ```mermaid
 graph TD;
     subgraph 1
-        A621.parquet.gzip-->A[preprocess_ws.py]-->A621_preprocessed.parquet.gzip
+        A621.parquet.gzip-->prepA[preprocess_ws.py]-->A621_preprocessed.parquet.gzip-->bldA[build_datasets.py]-->./data/datasets/A621.pickle
     end
 
     subgraph 2
-        A636.parquet.gzip-->B[preprocess_ws.py]-->A636_preprocessed.parquet.gzip
+        A636.parquet.gzip-->prepB[preprocess_ws.py]-->A636_preprocessed.parquet.gzip-->bldB[build_datasets.py]-->./data/datasets/A636.pickle
     end
 
     subgraph 3
-        A627.parquet.gzip-->C[preprocess_ws.py]-->A627_preprocessed.parquet.gzip
+        A627.parquet.gzip-->prepC[preprocess_ws.py]-->A627_preprocessed.parquet.gzip-->bldC[build_datasets.py]-->./data/datasets/A627.pickle
     end
 
     subgraph 4
-        A652.parquet.gzip-->D[preprocess_ws.py]-->A652_preprocessed.parquet.gzip
+        A652.parquet.gzip-->prepD[preprocess_ws.py]-->A652_preprocessed.parquet.gzip-->bldD[build_datasets.py]-->./data/datasets/A652.pickle
     end
-    
-    A621_preprocessed.parquet.gzip-->build_datasets.py;
-    A636_preprocessed.parquet.gzip-->build_datasets.py;
-    A627_preprocessed.parquet.gzip-->build_datasets.py;
-    A652_preprocessed.parquet.gzip-->build_datasets.py;
-
-    build_datasets.py-->./data/datasets/A621.pickle;
-    build_datasets.py-->./data/datasets/A636.pickle;
-    build_datasets.py-->./data/datasets/A627.pickle;
-    build_datasets.py-->./data/datasets/A652.pickle;
 
     ./data/datasets/A621.pickle-->augment_datasets.py;
     ./data/datasets/A636.pickle-->augment_datasets.py;
