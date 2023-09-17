@@ -10,5 +10,5 @@ classDiagram
     BaseLearner <|-- BaseNeuralNet
     BaseNeuralNet <|-- LstmNeuralNet
     BaseNeuralNet <|-- Conv1DNeuralNet
-    BaseForecaster --> BaseLearner 
+    BaseForecaster --> "1" BaseLearner 
 ```
