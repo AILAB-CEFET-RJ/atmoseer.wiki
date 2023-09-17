@@ -1,26 +1,14 @@
+```mermaid
 ---
-title: Animal example
+title: Predictors and Learners organization ("Bridge pattern")
 ---
 classDiagram
-    note "From Duck till Zebra"
-    Animal <|-- Duck
-    note for Duck "can fly\ncan swim\ncan dive\ncan help in debugging"
-    Animal <|-- Fish
-    Animal <|-- Zebra
-    Animal : +int age
-    Animal : +String gender
-    Animal: +isMammal()
-    Animal: +mate()
-    class Duck{
-        +String beakColor
-        +swim()
-        +quack()
-    }
-    class Fish{
-        -int sizeInFeet
-        -canEat()
-    }
-    class Zebra{
-        +bool is_wild
-        +run()
-    }
+    BaseForecaster <|-- BaseClassifier
+    BaseForecaster <|-- BaseRegressor
+    BaseClassifier <|-- BinaryClassifier
+    BaseClassifier <|-- OrdinalClassifier
+    BaseLearner <|-- BaseNeuralNet
+    BaseNeuralNet <|-- LstmNeuralNet
+    BaseNeuralNet <|-- Conv1DNeuralNet
+    BaseClassifier --> BaseLearner 
+```
