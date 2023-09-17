@@ -1,6 +1,6 @@
 ```mermaid
 ---
-title: Predictors and Learners organization ("Bridge pattern")
+title: Forecasters and Learners organization ("Bridge pattern")
 ---
 classDiagram
     BaseForecaster <|-- BaseClassifier
