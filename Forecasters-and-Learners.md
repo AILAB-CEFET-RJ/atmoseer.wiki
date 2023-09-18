@@ -1,5 +1,8 @@
-When organizing the code to build a forecasting model in AtmoSeer, we found it useful to use a class organization base on the Bridge design pattern. Wikipedia offers the following description for such pattern:
+When organizing the code to build a forecasting model in AtmoSeer, we found it useful to use a class organization based on the Bridge design pattern. Wikipedia offers the following description for such pattern:
+
 > The bridge pattern is a [design pattern](https://en.wikipedia.org/wiki/Software_design_pattern) used in [software engineering](https://en.wikipedia.org/wiki/Software_engineering) that is meant to "decouple an [abstraction](https://en.wikipedia.org/wiki/Abstraction_(computer_science)) from its [implementation](https://en.wikipedia.org/wiki/Implementation) so that the two can vary independently"
+
+The image below depics the main components of that pattern.
 
 ![Bridge pattern (source: Wikpedia)](https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Bridge_UML_class_diagram.svg/750px-Bridge_UML_class_diagram.svg.png)
 
