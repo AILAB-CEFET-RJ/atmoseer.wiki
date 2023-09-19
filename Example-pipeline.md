@@ -38,14 +38,17 @@ python src/preprocess_ws.py -s A652
 
 After we have preprocessed data from the WSoI and (optionally) other data sources, the next step is to build the train, validation and test datasets to be used to fit the forecasting model.
 
-The script [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) joins a set of data sources to build those datasets. The resulting datasets are used to fit the parameters of precipitation models down the AtmoSeer pipeline. Each datasource contributes with a group of features to build the datasets that are going to be used for training and validating the prediction models. Notice that, when joining the user-specified data sources, there is always a station of interest, that is, a weather station that will provide the values of the target variable (in our case, precipitation). It can even be the case that the only user-specified data source is this weather station. This script applies several transformations to the specified data sources, some of them are listed below:
-- Apply a filtering step, with the purpose of disregarding all observations made between what we consider to be the drought period of a year (months of June, July, and August).
-- Apply sliding window method to build examples (instances) of train/val/test datasets
+The script [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) joins a set of data sources to build those datasets. The resulting datasets are used to fit the parameters of precipitation models down the AtmoSeer pipeline. Each datasource contributes with a group of features to build the datasets that are going to be used for training and validating the prediction models. Notice that, when joining the user-specified data sources, there is always a station of interest, that is, a weather station that will provide the values of the target variable (in our case, precipitation). It can even be the case that the only user-specified data source is this weather station. 
 
-As an example, the command below joins (preprocessed) data from thw WSoI.
+This script applies several transformations to the specified data sources, some of them are listed below:
+- Applies a filtering step, with the purpose of disregarding all observations made between what we consider to be the drought period of a year (months of June, July, and August).
+- Uses the value of the `train_test_threshold` command line argument to split between train and test examples.
+- Applies sliding window method to build examples (instances) of train/val/test datasets
+
+As an example, the command below joins (preprocessed) data from the WSoI. In this example, no other data source is specified.
 
 ```
-python src/build_datasets.py -s A652
+python src/build_datasets.py -s A652 --train_test_threshold "2021-11-12"
 ```
 
 As a result of its execution, the [build_datasets.py](https://github.com/MLRG-CEFET-RJ/atmoseer/blob/main/src/build_datasets.py) script produces three numpy arrays corresponding to the train, validation and test datasets. These numpy arrays are stored in a single pickle file.
